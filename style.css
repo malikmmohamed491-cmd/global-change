@@ -1,0 +1,366 @@
+
+/* ============================================================================
+   GLOBAL CHANGE SYSTEM - MAIN BLUE STYLESHEET (CLEAN VERSION)
+   ============================================================================ */
+
+/* 1. Global Reset & Body Configuration */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    color: #2c3e50;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 2. Main Wrapper Container */
+.app-container {
+    width: 100%;
+    max-width: 750px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(52, 152, 219, 0.15);
+    border: 2px solid #dce6f1;
+    padding: 35px;
+    overflow: hidden;
+}
+
+/* 3. Header Section Branding */
+.main-header {
+    text-align: center;
+    border-bottom: 2px solid #ebf2fa;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.logo-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo-area h1 {
+    font-size: 28px;
+    color: #1a5276;
+    font-weight: 700;
+}
+
+.text-blue {
+    color: #3498db;
+    font-size: 32px;
+}
+
+.system-tagline {
+    color: #7f8c8d;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* 4. Dashboard Grid & Modular Cards */
+.dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e6eef8;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(52, 152, 219, 0.1);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #f0f4f8;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.card-header h2 {
+    font-size: 18px;
+    color: #2980b9;
+    font-weight: 600;
+}
+
+.icon-blue {
+    color: #3498db;
+    font-size: 18px;
+}
+
+/* 5. Central Vault Custom Styling */
+.vault-card {
+    background: #f4f8fd;
+    border-left: 5px solid #3498db;
+}
+
+.label-text {
+    font-size: 13px;
+    color: #7f8c8d;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.counter-display {
+    font-size: 42px;
+    font-weight: 700;
+    color: #27ae60;
+    margin: 10px 0;
+}
+
+.counter-display span {
+    font-size: 20px;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.progress-container {
+    background-color: #d6e4f0;
+    border-radius: 10px;
+    height: 12px;
+    width: 100%;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    height: 100%;
+    width: 100%;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.threshold-alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e74c3c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 6. Form Inputs & Select Controls Styling */
+.input-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+.input-group label i {
+    color: #5dade2;
+    margin-right: 4px;
+}
+
+.form-control, .form-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cedbf2;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #2c3e50;
+    background-color: #fafbfc;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #3498db;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+/* 7. Buttons Structures (Submit & Voice) */
+.accessibility-wrapper {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.btn-voice-accessibility {
+    background-color: #2980b9;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(41, 128, 185, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn-voice-accessibility:hover {
+    background-color: #1f618d;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(41, 128, 185, 0.3);
+}
+
+.btn-submit-donation {
+    width: 100%;
+    background: linear-gradient(90deg, #1a5276, #2980b9);
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(26, 82, 118, 0.2);
+    transition: opacity 0.2s;
+}
+
+.btn-submit-donation:hover {
+    opacity: 0.95;
+}
+
+/* 8. GPS Section & Terminal Outputs */
+.search-inline-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.lookup-input {
+    flex: 1;
+}
+
+.btn-search-node {
+    background-color: #34495e;
+    color: #ffffff;
+    border: none;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.btn-search-node:hover {
+    background-color: #2c3e50;
+}
+
+.gps-terminal-output {
+    background: #1e272e;
+    color: #0be881;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    border-left: 4px solid #3498db;
+}
+
+/* 9. Map Display Canvas Rendering */
+.map-render-canvas {
+    width: 100%;
+    height: 180px;
+    background-color: #e5e9f0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.map-placeholder-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #7f8c8d;
+}
+
+.map-placeholder-overlay i {
+    font-size: 36px;
+    color: #3498db;
+    margin-bottom: 8px;
+}
+
+.map-placeholder-overlay p {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 10. Judges Presentation Deck Override */
+.control-card {
+    background: #fbfcfc;
+    border: 1px dashed #bdc3c7;
+}
+
+.help-text {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+}
+
+.btn-trigger-reset {
+    background-color: #e74c3c;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.btn-trigger-reset:hover {
+    background-color: #c0392b;
+}
+
+/* 11. Footer Notes */
+.app-footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 11px;
+    color: #bdc3c7;
+}
+
+.special-payment-box {
+    background-color: #f4f8fd;
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Change System | Automated Spare Change Allocation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="main-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-earth-americas text-blue"></i>
+                <h1>Global Change Platform</h1>
+            </div>
+            <p class="system-tagline">Smart Spare Change Management & Automated Micro-Donation Infrastructure</p>
+        </header>
+
+        <main class="dashboard-grid">
+
+            <section class="card vault-card" id="vault-status-panel">
+                <div class="card-header">
+                    <i class="fa-solid fa-vault icon-blue"></i>
+                    <h2>Central Vault Ledger</h2>
+                </div>
+                <div class="card-body">
+                    <p class="label-text">Current Accumulated Vault Balance</p>
+                    <div class="counter-display" id="balanceDisplay">10,000 <span>EGP</span></div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar-fill" id="progressBar" style="width: 100%;"></div>
+                    </div>
+                    <div class="threshold-alert">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Auto-Routing Trigger Threshold: 10,000 EGP</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card form-card" id="registration-stage">
+                <div class="card-header">
+                    <i class="fa-solid fa-clipboard-list icon-blue"></i>
+                    <h2>New Donation Entry</h2>
+                </div>
+                <div class="card-body">
+                    <form id="donationForm" autocomplete="off">
+                        
+                        <div class="input-group">
+                            <label for="donorName"><i class="fa-solid fa-user"></i> Full Name:</label>
+                            <input type="text" id="donorName" class="form-control" placeholder="e.g., Rahma" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="userCategory"><i class="fa-solid fa-people-group"></i> User Category (Age Group):</label>
+                            <select id="userCategory" class="form-select" required>
+                                <option value="" disabled selected>Select your age category...</option>
+                                <option value="elderly">Elderly (كبار السن)</option>
+                                <option value="youth">Youth (شاب)</option>
+                                <option value="child">Child (طفل)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="donorPhone"><i class="fa-solid fa-phone"></i> Phone Number:</label>
+                            <input type="tel" id="donorPhone" class="form-control" placeholder="e.g., 01xxxxxxxxx" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="donorWhatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp Number:</label>
+                            <input type="tel" id="donorWhatsapp" class="form-control" placeholder="e.g., 01xxxxxxxxx" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="donorAddress"><i class="fa-solid fa-house-chimney"></i> Address:</label>
+                            <input type="text" id="donorAddress" class="form-control" placeholder="e.g., New Cairo, District 5" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="paymentMethod"><i class="fa-solid fa-credit-card"></i> Payment Method:</label>
+                            <select id="paymentMethod" class="form-select" required>
+                                <option value="" disabled selected>How would you like to pay?</option>
+                                <option value="mobile">Mobile Wallet / Instapay (الدفع بالموبايل)</option>
+                                <option value="box">Smart Box Drop (إيداع في الصندوق الذكي)</option>
+                            </select>
+                        </div>
+
+                        <div id="mobile-payment-details" style="display: none;" class="special-payment-box">
+                            <div class="input-group">
+                                <label for="walletNumber"><i class="fa-solid fa-wallet"></i> Mobile Wallet Number / Instapay ID:</label>
+                                <input type="text" id="walletNumber" class="form-control" placeholder="e.g., 010xxxxxxxx or name@instapay">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="donationAmount"><i class="fa-solid fa-money-bill-wave"></i> Deposit Amount (EGP):</label>
+                            <input type="number" id="donationAmount" class="form-control" placeholder="Enter amount..." required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="targetCharity"><i class="fa-solid fa-hospital"></i> Destination Institution:</label>
+                            <select id="targetCharity" class="form-select">
+                                <option value="cancer">Children's Cancer Hospital (Automated Routing)</option>
+                                <option value="heart">Magdi Yacoub Heart Foundation</option>
+                                <option value="orphan">Emergency Local Orphanages</option>
+                            </select>
+                        </div>
+
+                        <div class="accessibility-wrapper">
+                            <button type="button" class="btn-voice-accessibility" id="voiceAssistantBtn">
+                                <i class="fa-solid fa-microphone"></i> Fill Form with Voice (Seniors Support)
+                            </button>
+                        </div>
+
+                        <button type="submit" class="btn-submit-donation" id="submitBtn">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Donation & Sync
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="card gps-card" id="gps-tracking-network" style="display: none;">
+                <div class="card-header">
+                    <i class="fa-solid fa-location-dot icon-blue"></i>
+                    <h2>GPS Node & Box Matrix</h2>
+                </div>
+                <div class="card-body">
+                    <form id="searchForm" class="search-inline-form">
+                        <input type="text" id="locationInput" class="form-control lookup-input" placeholder="Enter District (e.g., New Cairo)...">
+                        <button type="submit" class="btn-search-node" id="searchBtn">
+                            <i class="fa-solid fa-magnifying-glass-location"></i> Scan Node
+                        </button>
+                    </form>
+
+                    <div class="gps-terminal-output" id="gpsResult" style="display: none;"></div>
+                    
+                    <div class="map-render-canvas" id="map">
+                        <div class="map-placeholder-overlay">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <p>Live Geographical Path Matrix Active</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card control-card" id="admin-simulation-panel">
+                <div class="card-header">
+                    <i class="fa-solid fa-sliders icon-blue"></i>
+                    <h2>Presentation Control Deck</h2>
+                </div>
+                <div class="card-body text-center">
+                    <p class="help-text">Click the action loop below to show judges the system reset transparency rule (Zero-State Ledger Reset).</p>
+                    <button type="button" class="btn-trigger-reset" id="resetBtn">
+                        <i class="fa-solid fa-rotate"></i> Force Zero-State System Reset
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 Global Change Core Network. Designed for Paradigm Pitch Presentation.</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
